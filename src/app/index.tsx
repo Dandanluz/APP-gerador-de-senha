@@ -50,7 +50,7 @@ export default function HomeScreen() {
       </TouchableOpacity>
 
       <Modal visible={modalVisible} animationType='fade' transparent={true}>
-        <ModalPassword/>
+        <ModalPassword password={passwordValue} handleClose={() => setModalVisible(false)} />
       </Modal>
     </ThemedView>
   );

@@ -2,16 +2,19 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { StyleSheet, TouchableOpacity, Pressable } from 'react-native';
 
-export function ModalPassword(){
+/**
+ * @param {{ password: string, handleClose: () => void }} props
+ */
+export function ModalPassword({ password, handleClose }){
     return(
         <ThemedView style={styles.container}>
             <ThemedView style={styles.content}>
                 <ThemedText style={styles.title}>Senha gerada</ThemedText>
                 <Pressable style={styles.innerPassword}>
-                    <ThemedText style={styles.text}>123456</ThemedText>
+                    <ThemedText style={styles.text}>{password}</ThemedText>
                 </Pressable>
                 <ThemedView style={styles.buttonArea}>
-                    <TouchableOpacity style={styles.button}>
+                    <TouchableOpacity style={styles.button} onPress={handleClose}>
                         <ThemedText style={styles.buttonText}>Voltar</ThemedText>
                     </TouchableOpacity>
 
@@ -55,13 +58,13 @@ const styles = StyleSheet.create({
     text:{
         color: "#FFF",
         textAlign: "center",
-        fontSize: 25
+        fontSize: 20
     },
     buttonArea:{
         flexDirection: "row",
         width: '90%',
         marginTop: 8,
-        alignItems: "cemter",
+        alignItems: "center",
         justifyContent: "space-between"
     },
     button:{
