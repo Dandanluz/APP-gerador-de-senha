@@ -1,7 +1,8 @@
 import * as Device from 'expo-device';
 import { useState } from 'react';
-import { Platform, StyleSheet, Image, TouchableOpacity } from 'react-native';
+import { Platform, StyleSheet, Image, TouchableOpacity, Modal } from 'react-native';
 import Slider from '@react-native-community/slider';
+import { ModalPassword } from '@/components/modal/modal.js';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AnimatedIcon } from '@/components/animated-icon';
@@ -11,10 +12,21 @@ import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 
+let charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
 export default function HomeScreen() {
   const [size, setSize] = useState(10)
+  const [passwordValue, setPasswordValue] = useState("")
+  const [modalVisible, setModalVisible] = useState(false);
   
+  function generatePassword(){
+    let password = "";
+    for(let i =0, n = charset.length; i < size; i++){
+      password += charset.charAt(Math.floor(Math.random() * n))
+    }
+    setPasswordValue(password)
+    setModalVisible(true);
+  }
 
   return (
     <ThemedView style={styles.container}>
@@ -33,9 +45,13 @@ export default function HomeScreen() {
           onValueChange={(value) => setSize(Math.round(value))}
         />
       </ThemedView>
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={styles.button} onPress={generatePassword}>
         <ThemedText style={styles.buttonText}>Gerar Senha</ThemedText>
       </TouchableOpacity>
+
+      <Modal visible={modalVisible} animationType='fade' transparent={true}>
+        <ModalPassword/>
+      </Modal>
     </ThemedView>
   );
 }
