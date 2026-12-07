@@ -7,6 +7,7 @@ export default function RootLayout() {
       <Tabs.Screen
         name="home/index"
         options={{
+          tabBarShowLabel: false,
           title: 'Início',
           tabBarIcon: ({ focused, size, color }) => (
             <Ionicons
@@ -19,7 +20,8 @@ export default function RootLayout() {
       />
       <Tabs.Screen
         name="passwords/index"
-        options={{ 
+        options={{
+            tabBarShowLabel: false, 
             title: 'Senhas',
             tabBarIcon: ({ focused, size, color }) => (
             <Ionicons

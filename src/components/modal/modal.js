@@ -1,14 +1,17 @@
 import { StyleSheet, TouchableOpacity, Pressable, View, Text } from 'react-native';
 import * as Clipboard from 'expo-clipboard'
-
+import useStorage from '../../hooks/useStorage'
 /**
  * @param {{ password: string, handleClose: () => void }} props
  */
 export function ModalPassword({ password, handleClose }){
+    const { saveItem } = useStorage();
 
     async function handleCopyPassword(){
         await Clipboard.setStringAsync(password)
+        await saveItem("@pass", password)
         alert("Senha salva com sucesso!")
+        handleClose();
     }
 
     return(
@@ -23,7 +26,7 @@ export function ModalPassword({ password, handleClose }){
                         <Text style={styles.buttonText}>Voltar</Text>
                     </TouchableOpacity>
 
-                    <TouchableOpacity style={[styles.button, styles.buttonSave]}>
+                    <TouchableOpacity style={[styles.button, styles.buttonSave]} onPress={handleCopyPassword}>
                         <Text style={styles.buttonSaveText}>Salvar senha</Text>
                     </TouchableOpacity>
                 </View>
