@@ -1,29 +1,34 @@
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { StyleSheet, TouchableOpacity, Pressable } from 'react-native';
+import { StyleSheet, TouchableOpacity, Pressable, View, Text } from 'react-native';
+import * as Clipboard from 'expo-clipboard'
 
 /**
  * @param {{ password: string, handleClose: () => void }} props
  */
 export function ModalPassword({ password, handleClose }){
+
+    async function handleCopyPassword(){
+        await Clipboard.setStringAsync(password)
+        alert("Senha salva com sucesso!")
+    }
+
     return(
-        <ThemedView style={styles.container}>
-            <ThemedView style={styles.content}>
-                <ThemedText style={styles.title}>Senha gerada</ThemedText>
-                <Pressable style={styles.innerPassword}>
-                    <ThemedText style={styles.text}>{password}</ThemedText>
+        <View style={styles.container}>
+            <View style={styles.content}>
+                <Text style={styles.title}>Senha gerada</Text>
+                <Pressable style={styles.innerPassword} onLongPress={handleCopyPassword}>
+                    <Text style={styles.text}>{password}</Text>
                 </Pressable>
-                <ThemedView style={styles.buttonArea}>
+                <View style={styles.buttonArea}>
                     <TouchableOpacity style={styles.button} onPress={handleClose}>
-                        <ThemedText style={styles.buttonText}>Voltar</ThemedText>
+                        <Text style={styles.buttonText}>Voltar</Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity style={[styles.button, styles.buttonSave]}>
-                        <ThemedText style={styles.buttonSaveText}>Salvar senha</ThemedText>
+                        <Text style={styles.buttonSaveText}>Salvar senha</Text>
                     </TouchableOpacity>
-                </ThemedView>
-            </ThemedView>
-        </ThemedView>
+                </View>
+            </View>
+        </View>
     )
 }
 

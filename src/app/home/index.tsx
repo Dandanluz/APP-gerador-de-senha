@@ -1,20 +1,13 @@
 import * as Device from 'expo-device';
 import { useState } from 'react';
-import { Platform, StyleSheet, Image, TouchableOpacity, Modal } from 'react-native';
+import { Platform, StyleSheet, Image, TouchableOpacity, Modal, Text, View } from 'react-native';
 import Slider from '@react-native-community/slider';
 import { ModalPassword } from '@/components/modal/modal.js';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
 let charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
-export default function HomeScreen() {
+export function HomeScreen() {
   const [size, setSize] = useState(10)
   const [passwordValue, setPasswordValue] = useState("")
   const [modalVisible, setModalVisible] = useState(false);
@@ -29,14 +22,14 @@ export default function HomeScreen() {
   }
 
   return (
-    <ThemedView style={styles.container}>
+    <View style={styles.container}>
       <Image
-        source={require("../assets/logo.png")}
+        source={require("../../assets/logo.png")}
         style={styles.logo}
         resizeMode="contain"
       />
-      <ThemedText style={styles.title}>{size} caracteres</ThemedText>
-      <ThemedView style={styles.area}>
+      <Text style={styles.title}>{size} caracteres</Text>
+      <View style={styles.area}>
         <Slider
           style={{height: 50}}
           minimumValue={6}
@@ -44,15 +37,15 @@ export default function HomeScreen() {
           value={size}
           onValueChange={(value) => setSize(Math.round(value))}
         />
-      </ThemedView>
+      </View>
       <TouchableOpacity style={styles.button} onPress={generatePassword}>
-        <ThemedText style={styles.buttonText}>Gerar Senha</ThemedText>
+        <Text style={styles.buttonText}>Gerar Senha</Text>
       </TouchableOpacity>
 
       <Modal visible={modalVisible} animationType='fade' transparent={true}>
         <ModalPassword password={passwordValue} handleClose={() => setModalVisible(false)} />
       </Modal>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -93,3 +86,5 @@ const styles = StyleSheet.create({
   }
 
 });
+
+export default HomeScreen;
